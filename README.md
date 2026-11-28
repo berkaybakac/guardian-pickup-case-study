@@ -22,7 +22,8 @@ In November 2026 the school's registry held **more than 250 active pupils and mo
 | Product website | Explains pickup to schools in Turkish, with CI checks on generated pages and handover wording |
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"diagramPadding": 40}}}%%
+flowchart TB
     subgraph School["School LAN"]
         K["Entrance kiosk"]
         S["School server"]
@@ -37,8 +38,9 @@ flowchart LR
         V["Licensing and speech"]
         R["Maintenance relay"]
     end
-    S -->|Sync credits or request name audio| V
+    S --->|Sync credits or request name audio| V
     M -->|Poll for signed jobs over HTTPS| R
+    K ~~~ M
 ```
 
 ## Real-time pickup notifications from the gate to the classroom
