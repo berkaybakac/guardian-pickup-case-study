@@ -86,4 +86,4 @@ I own the architecture, the releases and the field support, and I work directly 
 - [School installation, releases and field results](docs/operations.md)
 - [Product website (Turkish)](https://veligeldi.com)
 
-More of my work is on [my profile](https://github.com/berkaybakac). Other production case studies: [Turnstile](https://github.com/berkaybakac/turnstile-case-study), [Kadans](https://github.com/berkaybakac/kadans-case-study) and [Tellal](https://github.com/berkaybakac/tellal-case-study).
+More of my work is on [my profile](https://github.com/berkaybakac). Other production case studies: [Turnstile](https://github.com/berkaybakac/turnstile-case-study), [Kadans](https://github.com/berkaybakac/kadans-case-study), [Tellal](https://github.com/berkaybakac/tellal-case-study) and [Retail Price Checker](https://github.com/berkaybakac/retail-price-checker-case-study).
