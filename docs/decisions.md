@@ -1,12 +1,12 @@
 # Design decisions
 
-## Keep the pickup decision at school
+## Keep pickup on the school LAN
 
-I chose a local registry over a hosted authorization service so that an internet interruption does not stop a registered family from using the school LAN. The school keeps the photos and runs the server, which makes remote maintenance part of operating the product.
+A private kindergarten has run the local registry, classroom alerts and photo storage since August 2026. I chose on-premises authorization so registered families can use the school LAN during internet interruptions. That choice makes remote maintenance part of the product. [Field results](operations.md#measured-field-results).
 
 ## Capture the period at the gate and resolve the room at submission
 
-A pupil can attend morning and afternoon programs in different rooms. A single room field on the pupil cannot represent both, and reading the clock again at the photo step could change a visit already in progress. The server keeps the initial period and resolves each accepted pupil's active program when sending the alert.
+Pupils can attend morning and afternoon programs in different rooms. The server preserves the period from lookup and uses each pupil’s eligible program at submission. A single room field or a second clock read could route an in-progress visit differently.
 
 ## Pair one classroom device to each physical room
 
@@ -18,8 +18,7 @@ At the start of term, requiring reference portraits would have kept authorized f
 
 ## Charge for the new link and serialize the last spend
 
-I derive the school's balance from an append-only ledger. A separately editable balance could drift from the entries that explain it. Creating a new metered link takes a PostgreSQL transaction advisory lock around the balance check and charge, so competing enrollments wait on that lock.
-In the integration test, one transaction spends the final credit while a second enrollment waits. After the first commits, the second declines without creating a link. Existing families can use the pickup flow at zero balance.
+I sum ledger entries for the balance. Charges, grants and corrections add entries. A PostgreSQL transaction advisory lock protects the metered check and spend. The integration test holds it while spending the final credit and confirms the waiting enrollment declines without a link. Existing pickups work at zero balance.
 
 ## Correct vendor grants with a new entry
 
@@ -28,11 +27,11 @@ A correction can take the school's balance below zero, and the history still sho
 
 ## Prepare name audio outside the pickup request
 
-Calling the speech provider from the kiosk would make the alert wait for the internet and require a provider credential at school. I put synthesis behind a tenant-scoped vendor broker and run the school request in the background. The broker reserves tenant and global quota before synthesis. A retry can reuse a completed clip within the cache window. A pickup alert never waits for audio: a new or renamed pupil's alerts are visual until the worker has prepared the clip.
+A school worker requests name audio from a tenant-scoped vendor broker. The broker holds Azure Speech credentials, reserves tenant and global quota, and can reuse completed audio during the retry window. The classroom can show an alert before the clip exists.
 
 ## Limit remote support to signed operations
 
-A persistent support tunnel passed an external test, but the school connection allowed ordinary HTTPS and rejected the WebSocket upgrade. I chose short outbound polls for signed, time-limited jobs. The operator can check health, request logs and manage upgrades without opening an inbound maintenance port. Adding another operation requires implementing a new job type.
+The school filter rejected a persistent WebSocket tunnel. Short outbound HTTPS polls deliver signed, time-limited jobs for health checks, logs and upgrades without an inbound maintenance port. Each new operation needs a typed job.
 
 ## Recover the database and executable together
 
