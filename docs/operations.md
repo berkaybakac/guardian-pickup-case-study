@@ -16,7 +16,7 @@ A tag must match the project version and point into main’s history. The releas
 
 ## Upgrade and recover over the maintenance channel
 
-The agent polls over outbound HTTPS for signed, time-limited jobs. It verifies the package source and digest, bounds stalled downloads, and retains recent completed IDs after relay acknowledgment to recognize redelivery.
+The agent polls over outbound HTTPS for signed, time-limited jobs. It verifies the package source and digest, limits total download time, and retains recent completed IDs after relay acknowledgment to recognize redelivery.
 
 Apply pauses writes, stops the service, takes a verified PostgreSQL checkpoint and switches binaries. The operator checks readiness and smoke results before acceptance. Accept removes the checkpoint. Rollback restores the previous executable and matching database as needed. The saved phase supports recovery after interruption.
 

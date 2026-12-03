@@ -1,10 +1,8 @@
 # Guardian Pickup (VeliGeldi)
 
-**I built and run authorized pickup for a private kindergarten in Türkiye, where teachers decide handover from arrival photos and the school logged [2,000+ pupil alerts sent each month in September through November 2026](docs/operations.md#measured-field-results).**
+**At a kindergarten gate, a wrong handover is the failure that matters, so the system routes the evidence and the teacher makes the call. I built and run authorized pickup for a private kindergarten in Türkiye. It has been in daily use since August 2026, and the school logs [2,000+ classroom alerts sent each month](docs/operations.md#measured-field-results).**
 
-School staff enroll families and assign morning and afternoon programs. At the entrance, guardians identify themselves and take an arrival photo, and the school server sends it over the LAN to the relevant classroom, where the pupil’s name plays when audio is ready.
-
-As the sole software engineer, I own the on-premises C#/.NET backend (ASP.NET Core, PostgreSQL, SignalR), speech and usage-based licensing. I deliver Windows upgrades through signed maintenance jobs.
+A guardian identifies at the entrance kiosk and takes an arrival photo. The school server sends it over the LAN to the child's classroom, next to the registered portraits, and the pupil's name is read out once the audio is ready. I kept authorization on the school's own Windows PCs so registered families can still pick up during internet interruptions, which made remote maintenance part of the product: upgrades reach the server through the school's filtered connection as signed maintenance jobs, and a PostgreSQL checkpoint lets me restore the previous executable together with its database. Pickup credits are usage-based, and a single transaction lets only one of two competing enrollments spend the last one.
 
 ![Entrance kiosk keypad and classroom alert with the arrival photo and reference portraits](assets/door-to-classroom.png)
 
@@ -85,4 +83,4 @@ I own architecture, releases and field support. I work with school staff on work
 - [Design decisions and trade-offs](docs/decisions.md)
 - [School installation, releases and field results](docs/operations.md)
 
-More of my work is on [my profile](https://github.com/berkaybakac). Other production case studies: [Turnstile](https://github.com/berkaybakac/turnstile-case-study), [Kadans](https://github.com/berkaybakac/kadans-case-study), [Tellal](https://github.com/berkaybakac/tellal-case-study) and [Retail Price Checker](https://github.com/berkaybakac/retail-price-checker-case-study).
+More of my work is on [my profile](https://github.com/berkaybakac) and in its [VeliGeldi index entry](https://github.com/berkaybakac/berkaybakac/blob/main/case-studies.md#veligeldi). Other production case studies: [Turnstile](https://github.com/berkaybakac/turnstile-case-study), [Kadans](https://github.com/berkaybakac/kadans-case-study), [Tellal](https://github.com/berkaybakac/tellal-case-study) and [Retail Price Checker](https://github.com/berkaybakac/retail-price-checker-case-study).

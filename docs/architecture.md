@@ -11,7 +11,7 @@ Docker hosts the vendor ASP.NET Core licensing and speech service with PostgreSQ
 ## One pickup from gate to classroom
 
 1. **Identify the guardian.** The kiosk accepts phone, national ID or card barcode. The server saves the teaching period and checks active links and eligible programs.
-2. **Choose pupils and take the photo.** One match opens the camera directly. Multiple matches offer sibling selection. At photo submission the server rechecks eligibility for the saved period. If the rematch finds a single eligible sibling, that pupil can replace the previously selected pupil.
+2. **Choose pupils and take the photo.** One match opens the camera directly. Multiple matches offer sibling selection. At photo submission the server rechecks eligibility for the saved period. In v1.5.2, if the rematch finds a single eligible sibling, that pupil can replace the previously selected pupil. From v1.5.3 the saved selection is kept, and the flow returns to selection when a pupil in that set loses eligibility.
 3. **Save and route.** For each accepted pupil, the server snapshots the guardian relationship and destination and publishes to the physical room’s SignalR group.
 4. **Show the arrival.** The classroom client queues the photo, available reference portraits and prepared name audio. It acknowledges display to the school panel. Staff decide the handover.
 5. **Reconnect quietly.** The client reloads today’s saved arrivals without reopening old popups. History can include arrivals whose live alert was missed.
